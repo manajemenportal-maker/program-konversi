@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f3d31">
+<title>Pompa Upgrade | KSA</title>
+<style>
+:root{--g9:#0f3d31;--g7:#1b6b55;--g5:#2f9575;--g1:#e6f3ed;--lime:#d7efb1;--bg:#f2f5f3;--ink:#17231e;--mut:#667570;--line:#dde6e0;--w:#fff;--or:#e08a1e;--red:#c0392b;--r:14px;--sh:0 1px 2px #0f3d3110,0 6px 20px #0f3d3109}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--g9),var(--g7));color:#fff;padding:26px 16px 70px}
+.wrap{max-width:1120px;margin:auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:#ffffff22;display:grid;place-items:center;font-size:22px}
+.brand h1{margin:0;font-size:20px;letter-spacing:.4px}
+.brand p{margin:2px 0 0;font-size:12.5px;color:#cfe6da;max-width:560px}
+.pill{border:1px solid #ffffff55;padding:6px 12px;border-radius:99px;font-size:11px;letter-spacing:.5px}
+main{max-width:1120px;margin:-50px auto 0;padding:0 14px 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
+.stat i{font-style:normal;width:40px;height:40px;border-radius:11px;background:var(--g1);display:grid;place-items:center;font-size:19px}
+.stat b{display:block;font-size:26px;line-height:1;color:var(--g9)}
+.stat span{font-size:12px;color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:16px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+nav button{border:1px solid var(--line);background:var(--w);color:var(--g9);padding:10px 15px;border-radius:99px;font-weight:650;font-size:13.5px;white-space:nowrap;cursor:pointer;transition:.15s}
+nav button:hover{background:var(--g1)}
+nav button.active{background:var(--g9);color:#fff;border-color:var(--g9)}
+.panel{display:none}.panel.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+h2{font-size:17px;margin:0 0 4px;color:var(--g9)}
+h3{font-size:12px;margin:20px 0 10px;color:var(--g7);text-transform:uppercase;letter-spacing:.6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.hint{font-size:13px;color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:650;color:#415149;margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cdd9d1;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--g5);box-shadow:0 0 0 3px #2f957526}
+textarea{min-height:80px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--g9);color:#fff;font-weight:650;font-size:13.5px;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--g7)}
+.btn.secondary{background:var(--g1);color:var(--g9)}.btn.secondary:hover{background:#d3eadf}
+.btn.danger{background:#fbeaea;color:#a32d22}.btn.danger:hover{background:#f6d5d2}
+.btn.small{padding:6px 10px;font-size:12px}
+.toolbar{margin:12px 0}.toolbar input{max-width:360px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:780px;background:#fff}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{background:#f3f7f4;color:#4a5d53;font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+tbody tr:hover{background:#fafcfb}tr:last-child td{border-bottom:0}
+td small{color:var(--mut)}td .act{white-space:nowrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--g1);color:#216049;font-size:11.5px;font-weight:650}
+.tag.orange{background:#fdf0dc;color:#8a5410}.tag.gray{background:#eceff0;color:#58655f}.tag.red{background:#fbe6e3;color:#a32d22}
+.empty{text-align:center;padding:28px;color:var(--mut);font-size:13.5px;border:1px dashed var(--line);border-radius:12px}
+.notice{background:#f4f9ea;border:1px solid #dfeccb;border-left:4px solid #8fbf4d;padding:12px 14px;border-radius:10px;font-size:13px;color:#43593a;margin:14px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.step{background:#f6faf7;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px}
+.step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g9);color:#fff;margin-bottom:6px;font-size:13px}
+.recent p{margin:8px 0;font-size:13.5px;display:flex;gap:8px;align-items:center}
+footer{text-align:center;color:#7b8981;font-size:12px;padding:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--g9);color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:70;box-shadow:0 8px 24px #0004}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#modal{position:fixed;inset:0;background:#0a1f1a88;display:none;place-items:center;z-index:40;padding:16px}
+#modal.show{display:grid}
+#modal>div{background:#fff;border-radius:16px;padding:22px;max-width:400px;width:100%}
+#modal p{margin:0 0 4px;font-size:14.5px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f6faf7}
+.slot.add{border:2px dashed #b8cbc0;color:var(--g7);font-family:inherit;font-weight:600;font-size:12.5px;line-height:1.4;cursor:pointer;display:grid;place-items:center;text-align:center}
+.slot.add:hover{background:var(--g1)}
+.slot img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.slot .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:#000a;color:#fff;cursor:pointer}
+.thumbs{display:flex;gap:4px;margin-top:6px}
+.thumbs img{width:38px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+#lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:60;padding:16px}
+#lb.show{display:grid}
+#lb img{max-width:100%;max-height:92vh;border-radius:10px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:15px}main{padding:0 10px 30px}.stat b{font-size:22px}.steps{grid-template-columns:1fr}}
+@media print{header,nav,.actions,.toolbar,footer{display:none}.panel{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="brand"><div class="logo">⚡</div><div><h1>POMPA UPGRADE</h1><p>Sistem pendataan dan pengelolaan konversi pompa pertanian ke tenaga listrik</p></div></div>
+<div class="pill">PROGRAM UPGRADE · KSA</div></div></header>
+<main>
+<section class="stats">
+<div class="stat"><i>👥</i><div><b id="sGroups">0</b><span>Kelompok Tani</span></div></div>
+<div class="stat"><i>💧</i><div><b id="sPumps">0</b><span>Unit Pompa Terdata</span></div></div>
+<div class="stat"><i>📋</i><div><b id="sPlan">0</b><span>Rencana Upgrade</span></div></div>
+<div class="stat"><i>✅</i><div><b id="sDone">0</b><span>Upgrade Selesai</span></div></div>
+</section>
+<nav>
+<button class="active" data-tab="dashboard">📊 Ringkasan</button><button data-tab="group">👥 Data Kelompok</button><button data-tab="pump">💧 Data Pompa</button><button data-tab="upgrade">🔧 Rencana Upgrade</button><button data-tab="report">📁 Laporan &amp; Backup</button>
+</nav>
+
+<section id="dashboard" class="panel active">
+<div class="card"><h2>Pengelolaan Program Upgrade</h2>
+<p class="hint">Catat kelompok tani penerima CPCL, identitas pompa yang telah didistribusikan, lalu tentukan skema konversi ke tenaga listrik.</p>
+<div class="steps">
+<div class="step"><b>1</b>Input kelompok tani dan penerima CPCL</div>
+<div class="step"><b>2</b>Input setiap unit pompa lama</div>
+<div class="step"><b>3</b>Buat rencana upgrade dan verifikasi motor listrik</div>
+<div class="step"><b>4</b>Pantau proses sampai selesai</div></div>
+<h3>Aktivitas terbaru</h3><div id="recent" class="empty">Belum ada data. Mulai dengan mengisi Data Kelompok Tani.</div></div>
+<div class="card"><h2>Catatan teknis</h2><p class="hint" style="margin:0">Kapasitas motor listrik tidak otomatis ditetapkan aplikasi. Tim teknis perlu memeriksa daya/HP mesin lama, putaran (RPM), debit, head, diameter poros/coupling, sumber listrik, dan kondisi pompa sebelum menetapkan spesifikasi motor serta panel pengaman.</p></div>
+</section>
+
+<section id="group" class="panel">
+<div class="card"><h2>Form Identitas Kelompok Tani / CPCL</h2><p class="hint">Satu kelompok dapat memiliki beberapa unit pompa. Kolom bertanda * wajib diisi.</p>
+<form id="groupForm"><input type="hidden" id="gId">
+<h3 style="margin-top:0">Identitas kelompok</h3><div class="grid">
+<div class="field"><label>Nama Kelompok Tani *</label><input id="gName" required placeholder="Contoh: Kelompok Tani Sumber Makmur"></div>
+<div class="field"><label>Nama Ketua Kelompok *</label><input id="gLeader" required></div>
+<div class="field"><label>Nomor HP Ketua</label><input id="gPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+<div class="field"><label>NIK Ketua (opsional)</label><input id="gNik" inputmode="numeric"></div>
+<div class="field"><label>Nama P3A / Gapoktan</label><input id="gP3a"></div>
+<div class="field"><label>Jumlah Anggota</label><input id="gMembers" type="number" min="0"></div>
+<div class="field"><label>Tahun CPCL / Bantuan</label><input id="gYear" type="number" min="1990" max="2100" placeholder="2022"></div>
+<div class="field"><label>Nomor / Kode CPCL</label><input id="gCpcl"></div></div>
+<h3>Lokasi</h3><div class="grid">
+<div class="field"><label>Provinsi *</label><input id="gProvince" required></div>
+<div class="field"><label>Kabupaten / Kota *</label><input id="gRegency" required></div>
+<div class="field"><label>Kecamatan *</label><input id="gDistrict" required></div>
+<div class="field"><label>Desa / Kelurahan *</label><input id="gVillage" required></div>
+<div class="field full"><label>Alamat sekretariat / titik lokasi lahan</label><textarea id="gAddress"></textarea></div>
+<div class="field full"><label>Catatan / dokumen verifikasi</label><textarea id="gNotes"></textarea></div></div>
+<div class="actions"><button class="btn" type="submit">Simpan Kelompok</button><button class="btn secondary" type="button" onclick="resetGroup()">Kosongkan Form</button></div></form></div>
+<div class="card"><h2>Daftar Kelompok Tani</h2><div class="toolbar"><input id="groupSearch" placeholder="🔍 Cari nama kelompok, desa, ketua..."></div><div id="groupTable"></div></div>
+</section>
+
+<section id="pump" class="panel">
+<div class="card"><h2>Form Pendataan Pompa Lama</h2><p class="hint">Isi satu formulir untuk setiap unit pompa yang akan diverifikasi dan ditingkatkan.</p>
+<form id="pumpForm"><input type="hidden" id="pId">
+<h3 style="margin-top:0">Pompa</h3><div class="grid">
+<div class="field full"><label>Kelompok Tani / Penerima CPCL *</label><select id="pGroup" required><option value="">Pilih kelompok tani</option></select></div>
+<div class="field"><label>Jenis pompa *</label><select id="pKind" required><option value="">Pilih jenis</option><option>Sentrifugal</option><option>Submersible</option><option>Axial / Propeller</option><option>Alkon / Portable</option><option>Lainnya</option></select></div>
+<div class="field"><label>Merk pompa *</label><input id="pBrand" required placeholder="Contoh: Alcon"></div>
+<div class="field"><label>Tipe / Model pompa *</label><input id="pModel" required></div>
+<div class="field"><label>Nomor seri pompa</label><input id="pSerial"></div>
+<div class="field"><label>Ukuran pompa (inch)</label><select id="pSize"><option value="">Pilih ukuran</option><option>2 inch</option><option>3 inch</option><option>4 inch</option><option>5 inch</option><option>6 inch</option><option>8 inch</option><option>Lainnya / belum diketahui</option></select></div>
+<div class="field"><label>Debit</label><input id="pFlow" placeholder="Contoh: 60 m³/jam"></div>
+<div class="field"><label>Head / tinggi tekan</label><input id="pHead" placeholder="Contoh: 20 meter"></div>
+<div class="field"><label>Tahun distribusi</label><input id="pYear" type="number" min="1990" max="2100"></div></div>
+<h3>Penggerak saat ini</h3><div class="grid">
+<div class="field"><label>Penggerak *</label><select id="pDrive" required><option value="">Pilih penggerak</option><option>Mesin bensin</option><option>Mesin diesel</option><option>Motor listrik</option><option>Lainnya</option></select></div>
+<div class="field"><label>Merk mesin penggerak</label><input id="pEngineBrand"></div>
+<div class="field"><label>Tipe mesin penggerak</label><input id="pEngineModel"></div>
+<div class="field"><label>Daya mesin lama</label><input id="pPower" placeholder="Contoh: 10 HP / 7,5 kW"></div>
+<div class="field"><label>Putaran mesin (RPM)</label><input id="pRpm" placeholder="Contoh: 2.200 RPM"></div>
+<div class="field"><label>Kondisi pompa</label><select id="pCondition"><option>Berfungsi baik</option><option>Perlu perbaikan ringan</option><option>Rusak / tidak berfungsi</option><option>Belum diperiksa</option></select></div>
+<div class="field full"><label>Foto kondisi riil pompa (maksimal 3 foto)</label><div class="photos" id="photoSlots"></div><input type="file" id="photoInput" accept="image/*" hidden></div>
+<div class="field full"><label>Referensi dokumen / tautan (opsional)</label><input id="pPhoto"></div>
+<div class="field full"><label>Catatan teknis / kondisi lapangan</label><textarea id="pNotes"></textarea></div></div>
+<div class="actions"><button class="btn" type="submit">Simpan Data Pompa</button><button class="btn secondary" type="button" onclick="resetPump()">Kosongkan Form</button></div></form></div>
+<div class="card"><h2>Daftar Unit Pompa</h2><div class="toolbar"><input id="pumpSearch" placeholder="🔍 Cari merk, tipe, kelompok, nomor seri..."></div><div id="pumpTable"></div></div>
+</section>
+
+<section id="upgrade" class="panel">
+<div class="card"><h2>Form Rencana Upgrade</h2><p class="hint">Tentukan metode konversi dan catat hasil pemeriksaan teknis.</p>
+<form id="upgradeForm"><input type="hidden" id="uId">
+<h3 style="margin-top:0">Rencana</h3><div class="grid">
+<div class="field full"><label>Pilih unit pompa *</label><select id="uPump" required><option value="">Pilih pompa</option></select></div>
+<div class="field"><label>Metode upgrade *</label><select id="uMethod" required><option value="">Pilih metode</option><option>Ganti mesin bensin/diesel dengan motor listrik</option><option>Konversi dengan sistem hybrid listrik-diesel</option><option>Upgrade motor/penggerak listrik yang sudah ada</option><option>Metode lain (perlu kajian)</option></select></div>
+<div class="field"><label>Status proses</label><select id="uStatus"><option>Survei awal</option><option>Menunggu verifikasi teknis</option><option>Siap pengadaan</option><option>Dalam pengadaan</option><option>Instalasi</option><option>Uji fungsi</option><option>Selesai</option><option>Ditunda</option></select></div>
+<div class="field"><label>Penanggung jawab / teknisi</label><input id="uTech"></div>
+<div class="field"><label>Estimasi biaya (Rp)</label><input id="uCost" type="number" min="0"></div>
+<div class="field"><label>Tanggal survei</label><input id="uDate" type="date"></div>
+<div class="field"><label>Target penyelesaian</label><input id="uTarget" type="date"></div></div>
+<h3>Spesifikasi listrik</h3><div class="grid">
+<div class="field"><label>Target daya motor listrik</label><input id="uPower" placeholder="Contoh: 7,5 kW"></div>
+<div class="field"><label>Tegangan / fasa</label><select id="uVoltage"><option value="">Belum ditentukan</option><option>220 V 1 fasa</option><option>380 V 3 fasa</option><option>440 V 3 fasa</option><option>PLTS / sumber khusus</option><option>Lainnya</option></select></div>
+<div class="field"><label>RPM motor</label><input id="uRpm" placeholder="Contoh: 1.450 RPM"></div>
+<div class="field"><label>Panel / starter</label><select id="uPanel"><option>Belum ditentukan</option><option>DOL</option><option>Star-Delta</option><option>Soft Starter</option><option>Inverter / VFD</option><option>Lainnya</option></select></div>
+<div class="field full"><label>Estimasi kebutuhan kabel</label><input id="uCable" placeholder="Panjang / ukuran kabel"></div>
+<div class="field full"><label>Hasil pemeriksaan / rekomendasi teknis</label><textarea id="uReview" placeholder="Hasil pengukuran, kesesuaian daya, RPM, coupling, poros, fondasi, debit, head, kesiapan listrik."></textarea></div>
+<div class="field full"><label>Catatan pengadaan / kebutuhan material</label><textarea id="uNotes"></textarea></div></div>
+<div class="notice"><b>Penting:</b> daya motor, RPM, tegangan, starter, proteksi, kabel, dan coupling harus disahkan teknisi berdasarkan nameplate dan pengukuran lapangan. Jangan menetapkan daya hanya dari ukuran inch pompa.</div>
+<div class="actions"><button class="btn" type="submit">Simpan Rencana Upgrade</button><button class="btn secondary" type="button" onclick="resetUpgrade()">Kosongkan Form</button></div></form></div>
+<div class="card"><h2>Monitoring Rencana Upgrade</h2><div class="toolbar"><input id="upgradeSearch" placeholder="🔍 Cari pompa, kelompok, status..."></div><div id="upgradeTable"></div></div>
+</section>
+
+<section id="report" class="panel">
+<div class="card"><h2>Laporan &amp; Pengamanan Data</h2><p class="hint">Unduh data untuk rekap program, atau simpan cadangan agar data dapat dipindahkan ke perangkat lain.</p>
+<h3 style="margin-top:0">Ekspor</h3>
+<div class="actions" style="margin-top:0"><button class="btn" onclick="exportCSV('groups')">⬇ Kelompok (CSV)</button><button class="btn" onclick="exportCSV('pumps')">⬇ Pompa (CSV)</button><button class="btn" onclick="exportCSV('upgrades')">⬇ Upgrade (CSV)</button><button class="btn secondary" onclick="backup()">💾 Backup Semua Data (JSON)</button></div>
+<h3>Pulihkan data</h3><input type="file" id="restoreFile" accept=".json,application/json">
+<div class="actions"><button class="btn secondary" onclick="restore()">Impor Backup JSON</button><button class="btn secondary" onclick="window.print()">🖨 Cetak halaman</button></div>
+<div class="notice">Data disimpan di penyimpanan browser perangkat ini (offline) dan tidak otomatis terkirim ke server atau perangkat lain. Lakukan backup berkala. Untuk banyak petugas dan sinkronisasi antar-HP, diperlukan database online dan akun pengguna.</div>
+<h3>Zona berbahaya</h3>
+<div class="actions" style="margin-top:0"><button class="btn danger" onclick="clearAll()">Hapus seluruh data lokal</button></div></div>
+</section>
+<footer>Pompa Upgrade · Sistem pendataan program konversi pompa pertanian · KSA</footer>
+</main>
+<div id="toast"></div>
+<div id="lb" onclick="this.classList.remove('show')"><img id="lbImg" alt="Foto pompa"></div>
+<div id="modal"><div><p id="mText"></p><div class="actions" style="justify-content:flex-end"><button class="btn secondary" id="mNo">Batal</button><button class="btn danger" id="mYes">Ya, lanjutkan</button></div></div></div>
+
+<script>
+const DBKEY='ksa_pompa_upgrade_v1';
+const $=x=>document.getElementById(x);
+let db=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(DBKEY));return d&&d.groups?d:{groups:[],pumps:[],upgrades:[]}}catch(e){return{groups:[],pumps:[],upgrades:[]}}}
+function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db))}catch(e){toast('⚠ Penyimpanan penuh. Backup data lalu hapus foto lama.')}render()}
+const uid=()=>'ID'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const val=x=>$(x).value.trim();
+const set=(x,v)=>{$(x).value=v??''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let photos=['','',''],cur=0;
+function renderPhotos(){$('photoSlots').innerHTML=photos.map((p,i)=>p?`<div class="slot"><img src="${p}" onclick="zoom(this.src)"><button type="button" class="x" onclick="rmPhoto(${i})">✕</button></div>`:`<button type="button" class="slot add" onclick="pickPhoto(${i})">📷<br>Foto ${i+1}</button>`).join('')}
+function pickPhoto(i){cur=i;$('photoInput').value='';$('photoInput').click()}
+function rmPhoto(i){photos[i]='';renderPhotos()}
+function zoom(s){$('lbImg').src=s;$('lb').classList.add('show')}
+$('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photos[cur]=c.toDataURL('image/jpeg',.72);renderPhotos()};im.onerror=()=>toast('File bukan gambar yang valid');im.src=r.result};r.readAsDataURL(f)};
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+function ask(msg,cb){$('mText').textContent=msg;$('modal').classList.add('show');$('mYes').onclick=()=>{$('modal').classList.remove('show');cb()};$('mNo').onclick=()=>$('modal').classList.remove('show')}
+function tab(n){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===n));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===n));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+const MAP={
+ groups:{gId:'id',gName:'name',gLeader:'leader',gPhone:'phone',gNik:'nik',gProvince:'province',gRegency:'regency',gDistrict:'district',gVillage:'village',gP3a:'p3a',gMembers:'members',gYear:'year',gCpcl:'cpcl',gAddress:'address',gNotes:'notes'},
+ pumps:{pId:'id',pGroup:'group',pKind:'kind',pBrand:'brand',pModel:'model',pSerial:'serial',pSize:'size',pFlow:'flow',pHead:'head',pDrive:'drive',pEngineBrand:'engineBrand',pEngineModel:'engineModel',pPower:'power',pRpm:'rpm',pYear:'year',pCondition:'condition',pPhoto:'photo',pNotes:'notes'},
+ upgrades:{uId:'id',uPump:'pump',uMethod:'method',uPower:'power',uVoltage:'voltage',uRpm:'rpm',uPanel:'panel',uCable:'cable',uCost:'cost',uStatus:'status',uTech:'tech',uDate:'date',uTarget:'target',uReview:'review',uNotes:'notes'}
+};
+const FORMS={groups:'groupForm',pumps:'pumpForm',upgrades:'upgradeForm'};
+const TABS={groups:'group',pumps:'pump',upgrades:'upgrade'};
+const LABEL={groups:'Data kelompok',pumps:'Data pompa',upgrades:'Rencana upgrade'};
+function collect(type){const o={};for(const[f,k]of Object.entries(MAP[type]))o[k]=val(f);o.id=o.id||uid();if(type==='pumps')o.photos=[...photos];o.updated=new Date().toISOString();return o}
+function submit(type){return e=>{e.preventDefault();const x=collect(type);const i=db[type].findIndex(a=>a.id===x.id);if(i>=0)db[type][i]=x;else db[type].push(x);save();resetForm(type);toast('✔ '+LABEL[type]+' berhasil disimpan')}}
+function resetForm(type){$(FORMS[type]).reset();set(Object.keys(MAP[type])[0],'');if(type==='pumps'){photos=['','',''];renderPhotos()}}
+const resetGroup=()=>resetForm('groups'),resetPump=()=>resetForm('pumps'),resetUpgrade=()=>resetForm('upgrades');
+$('groupForm').onsubmit=submit('groups');$('pumpForm').onsubmit=submit('pumps');$('upgradeForm').onsubmit=submit('upgrades');
+function edit(type,idv){const x=db[type].find(a=>a.id===idv);if(!x)return;for(const[f,k]of Object.entries(MAP[type]))set(f,x[k]);if(type==='pumps'){photos=[...(x.photos||[]),'','',''].slice(0,3);renderPhotos()}tab(TABS[type])}
+function del(type,idv){ask('Hapus data ini?'+(type==='pumps'?' Rencana upgrade terkait juga akan dihapus.':''),()=>{db[type]=db[type].filter(x=>x.id!==idv);if(type==='pumps')db.upgrades=db.upgrades.filter(x=>x.pump!==idv);save();toast('Data dihapus')})}
+const groupName=g=>db.groups.find(x=>x.id===g)?.name||'Kelompok tidak ditemukan';
+const rp=n=>n?'Rp '+Number(n).toLocaleString('id-ID'):'';
+function table(rows,heads){if(!rows.length)return '<div class="empty">Belum ada data.</div>';return '<div class="tablewrap"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+const btns=(t,i)=>`<td class="act"><button class="btn small secondary" onclick="edit('${t}','${i}')">Edit</button> <button class="btn small danger" onclick="del('${t}','${i}')">Hapus</button></td>`;
+function statusTag(s){const c=s==='Selesai'?'':s==='Ditunda'?'red':'orange';return `<span class="tag ${c}">${esc(s)}</span>`}
+function condTag(s){const c=s==='Berfungsi baik'?'':s==='Rusak / tidak berfungsi'?'red':s==='Belum diperiksa'?'gray':'orange';return `<span class="tag ${c}">${esc(s)}</span>`}
+
+function render(){
+ $('sGroups').textContent=db.groups.length;$('sPumps').textContent=db.pumps.length;$('sPlan').textContent=db.upgrades.length;$('sDone').textContent=db.upgrades.filter(x=>x.status==='Selesai').length;
+ const pg=$('pGroup').value,up=$('uPump').value;
+ $('pGroup').innerHTML='<option value="">Pilih kelompok tani</option>'+db.groups.map(g=>`<option value="${g.id}">${esc(g.name)} — ${esc(g.village)}</option>`).join('');
+ $('uPump').innerHTML='<option value="">Pilih pompa</option>'+db.pumps.map(p=>`<option value="${p.id}">${esc(p.brand)} ${esc(p.model)} · ${esc(groupName(p.group))}</option>`).join('');
+ $('pGroup').value=pg;$('uPump').value=up;
+ const q=$('groupSearch').value.toLowerCase();
+ $('groupTable').innerHTML=table(db.groups.filter(g=>[g.name,g.leader,g.village,g.regency,g.cpcl].join(' ').toLowerCase().includes(q)).map(g=>`<tr><td><b>${esc(g.name)}</b><br><small>${esc(g.village)}, ${esc(g.district)}, ${esc(g.regency)}</small></td><td>${esc(g.leader)}<br><small>${esc(g.phone)}</small></td><td>${esc(g.year)}<br><small>${esc(g.cpcl)}</small></td><td>${esc(g.members||'—')}</td>${btns('groups',g.id)}</tr>`),['Kelompok &amp; Lokasi','Ketua','CPCL','Anggota','Aksi']);
+ const qp=$('pumpSearch').value.toLowerCase();
+ $('pumpTable').innerHTML=table(db.pumps.filter(p=>[p.brand,p.model,p.serial,p.kind,groupName(p.group)].join(' ').toLowerCase().includes(qp)).map(p=>`<tr><td><b>${esc(p.brand)} ${esc(p.model)}</b><br><small>${esc(p.kind)} · ${esc(p.size)}</small><div class="thumbs">${(p.photos||[]).filter(Boolean).map(s=>`<img src="${s}" onclick="zoom(this.src)">`).join('')}</div></td><td>${esc(groupName(p.group))}</td><td>${esc(p.drive)}<br><small>${esc(p.engineBrand)} ${esc(p.engineModel)}</small></td><td>${esc(p.power)}<br><small>${esc(p.rpm)}</small></td><td>${condTag(p.condition)}</td>${btns('pumps',p.id)}</tr>`),['Pompa','Kelompok','Penggerak lama','Daya / RPM','Kondisi','Aksi']);
+ const qu=$('upgradeSearch').value.toLowerCase();
+ $('upgradeTable').innerHTML=table(db.upgrades.filter(u=>{const p=db.pumps.find(a=>a.id===u.pump);return [p?.brand,p?.model,groupName(p?.group),u.status,u.method].join(' ').toLowerCase().includes(qu)}).map(u=>{const p=db.pumps.find(a=>a.id===u.pump)||{};return `<tr><td><b>${esc(p.brand)} ${esc(p.model)}</b><br><small>${esc(groupName(p.group))}</small></td><td>${esc(u.method)}</td><td>${esc(u.power)}<br><small>${esc(u.voltage)}</small></td><td>${statusTag(u.status)}<br><small>${rp(u.cost)}</small></td><td>${esc(u.target||'—')}<br><small>${esc(u.tech||'')}</small></td>${btns('upgrades',u.id)}</tr>`}),['Unit / Kelompok','Metode','Target listrik','Status','Target / Teknisi','Aksi']);
+ const recent=[...db.upgrades.map(x=>({type:'Upgrade',name:(db.pumps.find(p=>p.id===x.pump)?.brand||'Pompa')+' · '+x.status,date:x.updated})),...db.pumps.map(x=>({type:'Pompa',name:x.brand+' '+x.model,date:x.updated})),...db.groups.map(x=>({type:'Kelompok',name:x.name,date:x.updated}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+ const r=$('recent');r.className=recent.length?'recent':'empty';
+ r.innerHTML=recent.length?recent.map(x=>`<p><span class="tag gray">${x.type}</span> ${esc(x.name)}</p>`).join(''):'Belum ada data. Mulai dengan mengisi Data Kelompok Tani.';
+}
+['groupSearch','pumpSearch','upgradeSearch'].forEach(x=>$(x).addEventListener('input',render));
+
+const csvEscape=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+function exportCSV(type){let arr=db[type];if(!arr.length){toast('Belum ada data untuk diunduh');return}if(type==='pumps')arr=arr.map(p=>({...p,photos:(p.photos||[]).filter(Boolean).length+' foto'}));const keys=[...new Set(arr.flatMap(Object.keys))];const csv=[keys.map(csvEscape).join(','),...arr.map(o=>keys.map(k=>csvEscape(o[k])).join(','))].join('\r\n');download('pompa-upgrade-'+type+'.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
+function backup(){download('backup-pompa-upgrade-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2),'application/json')}
+function restore(){const f=$('restoreFile').files[0];if(!f){toast('Pilih file backup JSON terlebih dahulu');return}const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.groups)||!Array.isArray(x.pumps)||!Array.isArray(x.upgrades))throw Error();ask('Impor akan mengganti seluruh data lokal saat ini. Lanjutkan?',()=>{db=x;save();toast('✔ Backup berhasil dipulihkan')})}catch(e){toast('File backup tidak valid')}};r.readAsText(f)}
+function clearAll(){ask('PERINGATAN: semua kelompok, pompa, dan rencana upgrade di perangkat ini akan dihapus. Lanjutkan?',()=>{db={groups:[],pumps:[],upgrades:[]};save();toast('Seluruh data lokal dihapus')})}
+renderPhotos();render();
+</script>
+</body>
+</html>
